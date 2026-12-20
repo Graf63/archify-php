@@ -29,10 +29,10 @@ node archify-php/bin/cli.mjs facts path/to/project --out facts.json
 | Command | Output |
 | --- | --- |
 | `diagram` | An Archify **architecture** diagram (`schema_version` 1): one component per folder, one connection per folder pair, labelled with the number of file-level dependencies. Test files, and files under `vendor/` and other generated paths, are left out unless `--include-tests` or `--include-generated` is given. |
-| `facts` | Raw facts (`schema_version` 1) that validate against Archify Code Analysis' `raw-facts` schema: files, dependencies, measured functions, unresolved counts and parse errors. `repository.snapshotId` is computed the way Archify does. |
+| `facts` | Raw facts (`schema_version` 1) in the shape of Archify Code Analysis' `raw-facts` schema: files, dependencies, measured functions, unresolved counts and parse errors. `repository.snapshotId` is computed the way Archify does. Archify 3.4.0 does not list `php` among the schema's languages, so its validator rejects `repository.language`; every other check passes. |
 
 > [!WARNING]
-> `facts` includes each file's source text. `--no-source` leaves it out for private code; that output is no longer valid against Archify's schema, which requires the text.
+> `facts` includes each file's source text. `--no-source` leaves it out for private code; that output also fails Archify's schema, which requires the text.
 
 ## Options
 
@@ -74,7 +74,7 @@ node bin/cli.mjs diagram phpmyadmin --depth 2 --out phpmyadmin.architecture.json
 | `facts` run time | 5.2 s (Windows 11, PHP 8.3, Node 24) |
 | Diagram | 20 busiest of 51 source folders; the 30 heaviest of the 134 connections between them |
 
-The facts validate against Archify's `raw-facts` schema and semantic checks, and the diagram renders with `archify render architecture`.
+Checked with Archify 3.4.0: the diagram renders with `archify render architecture`. The facts pass the `raw-facts` semantic checks and match Archify's `snapshotId`; the schema check fails only on `repository.language: "php"`, which the schema does not list.
 
 ## What it extracts
 

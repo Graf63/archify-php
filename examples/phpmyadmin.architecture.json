@@ -1,0 +1,316 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "PHP folder dependencies (top 20 of 51)",
+    "output": "phpmyadmin.architecture.html",
+    "subtitle": "104 lightest dependencies omitted"
+  },
+  "layout": {
+    "mode": "auto"
+  },
+  "components": [
+    {
+      "id": "m-src",
+      "type": "backend",
+      "label": "src",
+      "sublabel": "64 files"
+    },
+    {
+      "id": "m-src-Controllers",
+      "type": "backend",
+      "label": "src/Controllers",
+      "sublabel": "207 files"
+    },
+    {
+      "id": "m-src-Plugins",
+      "type": "backend",
+      "label": "src/Plugins",
+      "sublabel": "122 files"
+    },
+    {
+      "id": "m-app",
+      "type": "backend",
+      "label": "app",
+      "sublabel": "5 files"
+    },
+    {
+      "id": "m-src-Properties",
+      "type": "backend",
+      "label": "src/Properties",
+      "sublabel": "17 files"
+    },
+    {
+      "id": "m-src-Dbal",
+      "type": "backend",
+      "label": "src/Dbal",
+      "sublabel": "11 files"
+    },
+    {
+      "id": "m-src-Http",
+      "type": "backend",
+      "label": "src/Http",
+      "sublabel": "41 files"
+    },
+    {
+      "id": "m-src-Identifiers",
+      "type": "backend",
+      "label": "src/Identifiers",
+      "sublabel": "8 files"
+    },
+    {
+      "id": "m-src-Html",
+      "type": "backend",
+      "label": "src/Html",
+      "sublabel": "2 files"
+    },
+    {
+      "id": "m-src-Table",
+      "type": "backend",
+      "label": "src/Table",
+      "sublabel": "13 files"
+    },
+    {
+      "id": "m-src-Export",
+      "type": "backend",
+      "label": "src/Export",
+      "sublabel": "7 files"
+    },
+    {
+      "id": "m-src-Config",
+      "type": "backend",
+      "label": "src/Config",
+      "sublabel": "48 files"
+    },
+    {
+      "id": "m-src-Import",
+      "type": "backend",
+      "label": "src/Import",
+      "sublabel": "9 files"
+    },
+    {
+      "id": "m-src-Database",
+      "type": "backend",
+      "label": "src/Database",
+      "sublabel": "11 files"
+    },
+    {
+      "id": "m-src-ConfigStorage",
+      "type": "backend",
+      "label": "src/ConfigStorage",
+      "sublabel": "25 files"
+    },
+    {
+      "id": "m-src-Utils",
+      "type": "backend",
+      "label": "src/Utils",
+      "sublabel": "8 files"
+    },
+    {
+      "id": "m-src-Server",
+      "type": "backend",
+      "label": "src/Server",
+      "sublabel": "14 files"
+    },
+    {
+      "id": "m-src-Query",
+      "type": "backend",
+      "label": "src/Query",
+      "sublabel": "4 files"
+    },
+    {
+      "id": "m-src-Navigation",
+      "type": "backend",
+      "label": "src/Navigation",
+      "sublabel": "27 files"
+    },
+    {
+      "id": "m-src-Tracking",
+      "type": "backend",
+      "label": "src/Tracking",
+      "sublabel": "7 files"
+    }
+  ],
+  "connections": [
+    {
+      "id": "m-src-Controllers--m-src",
+      "from": "m-src-Controllers",
+      "to": "m-src",
+      "label": "407"
+    },
+    {
+      "id": "m-app--m-src-Controllers",
+      "from": "m-app",
+      "to": "m-src-Controllers",
+      "label": "199"
+    },
+    {
+      "id": "m-src-Plugins--m-src-Properties",
+      "from": "m-src-Plugins",
+      "to": "m-src-Properties",
+      "label": "135"
+    },
+    {
+      "id": "m-src-Plugins--m-src",
+      "from": "m-src-Plugins",
+      "to": "m-src",
+      "label": "128"
+    },
+    {
+      "id": "m-src-Controllers--m-src-Identifiers",
+      "from": "m-src-Controllers",
+      "to": "m-src-Identifiers",
+      "label": "101"
+    },
+    {
+      "id": "m-src-Controllers--m-src-Html",
+      "from": "m-src-Controllers",
+      "to": "m-src-Html",
+      "label": "46"
+    },
+    {
+      "id": "m-src-Plugins--m-src-Dbal",
+      "from": "m-src-Plugins",
+      "to": "m-src-Dbal",
+      "label": "41"
+    },
+    {
+      "id": "m-src--m-src-Http",
+      "from": "m-src",
+      "to": "m-src-Http",
+      "label": "39"
+    },
+    {
+      "id": "m-app--m-src",
+      "from": "m-app",
+      "to": "m-src",
+      "label": "37"
+    },
+    {
+      "id": "m-app--m-src-Http",
+      "from": "m-app",
+      "to": "m-src-Http",
+      "label": "35"
+    },
+    {
+      "id": "m-src-Http--m-src",
+      "from": "m-src-Http",
+      "to": "m-src",
+      "label": "24"
+    },
+    {
+      "id": "m-src-Plugins--m-src-Import",
+      "from": "m-src-Plugins",
+      "to": "m-src-Import",
+      "label": "23"
+    },
+    {
+      "id": "m-src-Config--m-src",
+      "from": "m-src-Config",
+      "to": "m-src",
+      "label": "20"
+    },
+    {
+      "id": "m-src-Controllers--m-src-Config",
+      "from": "m-src-Controllers",
+      "to": "m-src-Config",
+      "label": "20"
+    },
+    {
+      "id": "m-src-Database--m-src",
+      "from": "m-src-Database",
+      "to": "m-src",
+      "label": "20"
+    },
+    {
+      "id": "m-src-Plugins--m-src-Export",
+      "from": "m-src-Plugins",
+      "to": "m-src-Export",
+      "label": "19"
+    },
+    {
+      "id": "m-src-Table--m-src",
+      "from": "m-src-Table",
+      "to": "m-src",
+      "label": "18"
+    },
+    {
+      "id": "m-src--m-src-Html",
+      "from": "m-src",
+      "to": "m-src-Html",
+      "label": "18"
+    },
+    {
+      "id": "m-src-Import--m-src",
+      "from": "m-src-Import",
+      "to": "m-src",
+      "label": "17"
+    },
+    {
+      "id": "m-src-Server--m-src",
+      "from": "m-src-Server",
+      "to": "m-src",
+      "label": "17"
+    },
+    {
+      "id": "m-src-Export--m-src",
+      "from": "m-src-Export",
+      "to": "m-src",
+      "label": "16"
+    },
+    {
+      "id": "m-src-Navigation--m-src",
+      "from": "m-src-Navigation",
+      "to": "m-src",
+      "label": "16"
+    },
+    {
+      "id": "m-app--m-src-Server",
+      "from": "m-app",
+      "to": "m-src-Server",
+      "label": "14"
+    },
+    {
+      "id": "m-src-ConfigStorage--m-src",
+      "from": "m-src-ConfigStorage",
+      "to": "m-src",
+      "label": "13"
+    },
+    {
+      "id": "m-app--m-src-Table",
+      "from": "m-app",
+      "to": "m-src-Table",
+      "label": "12"
+    },
+    {
+      "id": "m-src-Controllers--m-src-Export",
+      "from": "m-src-Controllers",
+      "to": "m-src-Export",
+      "label": "11"
+    },
+    {
+      "id": "m-src-Controllers--m-src-Query",
+      "from": "m-src-Controllers",
+      "to": "m-src-Query",
+      "label": "11"
+    },
+    {
+      "id": "m-src-Controllers--m-src-Utils",
+      "from": "m-src-Controllers",
+      "to": "m-src-Utils",
+      "label": "11"
+    },
+    {
+      "id": "m-src-Dbal--m-src",
+      "from": "m-src-Dbal",
+      "to": "m-src",
+      "label": "11"
+    },
+    {
+      "id": "m-src-Html--m-src",
+      "from": "m-src-Html",
+      "to": "m-src",
+      "label": "11"
+    }
+  ]
+}

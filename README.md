@@ -28,7 +28,7 @@ node archify-php/bin/cli.mjs facts path/to/project --out facts.json
 
 | Command | Output |
 | --- | --- |
-| `diagram` | An Archify **architecture** diagram (`schema_version` 1): one component per folder, one connection per folder pair, labelled with the number of file-level dependencies. Files under `vendor/` and other generated paths are left out unless `--include-generated` is given. |
+| `diagram` | An Archify **architecture** diagram (`schema_version` 1): one component per folder, one connection per folder pair, labelled with the number of file-level dependencies. Test files, and files under `vendor/` and other generated paths, are left out unless `--include-tests` or `--include-generated` is given. |
 | `facts` | Raw facts (`schema_version` 1) that validate against Archify Code Analysis' `raw-facts` schema: files, dependencies, measured functions, unresolved counts and parse errors. `repository.snapshotId` is computed the way Archify does. |
 
 > [!WARNING]
@@ -45,6 +45,7 @@ node archify-php/bin/cli.mjs facts path/to/project --out facts.json
 | `--max 20` | `diagram` | Components shown, by dependency traffic. |
 | `--max-edges 30` | `diagram` | Heaviest connections shown. |
 | `--include-generated` | `diagram` | Keep `vendor/` and other generated files. |
+| `--include-tests` | `diagram` | Keep test files. Tests depend on most of the code, so they tend to turn the diagram into a single hub. |
 
 Defaults: every `**/*.php` file, minus `node_modules`, `.git`, `_archive` and `coverage`.
 
@@ -55,6 +56,25 @@ Includes built from constants (`APP_PATH . 'file.php'`) resolve when the constan
 ```json
 { "php": { "constantFiles": ["config/paths.dist.php"] } }
 ```
+
+## Example: phpMyAdmin
+
+[`examples/phpmyadmin.architecture.json`](examples/phpmyadmin.architecture.json) is the folder diagram of [phpMyAdmin](https://github.com/phpmyadmin/phpmyadmin) at commit `d65e47a` (2026-12-20), made with:
+
+```sh
+node bin/cli.mjs diagram phpmyadmin --depth 2 --out phpmyadmin.architecture.json
+```
+
+| Measure | Value |
+| --- | --- |
+| PHP files | 1,256 (773 source, 483 test) |
+| Dependencies | 8,071: 7,303 class references and 745 function calls, all resolved; 23 includes, 22 of them with a computed path |
+| Functions measured | 7,364 |
+| Parse errors | 0 |
+| `facts` run time | 5.2 s (Windows 11, PHP 8.3, Node 24) |
+| Diagram | 20 busiest of 51 source folders; the 30 heaviest of the 134 connections between them |
+
+The facts validate against Archify's `raw-facts` schema and semantic checks, and the diagram renders with `archify render architecture`.
 
 ## What it extracts
 

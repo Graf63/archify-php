@@ -97,6 +97,15 @@ test('diagram: folders become components and counted file dependencies become co
   const capped = dependencyDiagram(extractFacts(FIXTURE), { max: 2, maxEdges: 1 });
   assert.equal(capped.components.length, 2);
   assert.ok(capped.connections.length <= 1);
+  const deep = dependencyDiagram(extractFacts(FIXTURE), { depth: 2 });
+  assert.ok(deep.components.some(c => c.label === 'src/Mail'));
+});
+
+test('diagram: test files are left out unless asked for', t => {
+  const root = tree(t, { 'lib/B.php': '<?php class B {}\n', 'app/a.php': '<?php new B();\n', 'tests/BTest.php': '<?php new B();\n' });
+  const facts = extractFacts(root);
+  assert.deepEqual(dependencyDiagram(facts).components.map(c => c.label).sort(), ['app', 'lib']);
+  assert.ok(dependencyDiagram(facts, { includeTests: true }).connections.some(c => c.from === 'm-tests'));
 });
 
 test('glob patterns', () => {

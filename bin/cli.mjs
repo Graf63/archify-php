@@ -7,7 +7,7 @@ import { dependencyDiagram } from '../src/diagram.mjs';
 
 const USAGE = `Usage:
   archify-php facts <root> [--config file] [--out facts.json] [--no-source]
-  archify-php diagram <root> [--config file] [--out deps.architecture.json] [--depth 1] [--max 20] [--max-edges 30] [--include-generated]
+  archify-php diagram <root> [--config file] [--out deps.architecture.json] [--depth 1] [--max 20] [--max-edges 30] [--include-generated] [--include-tests]
 
 facts    writes raw facts (files, include and class dependencies, functions) in
          Archify Code Analysis' raw-facts format (schema_version 1). Each file's
@@ -39,7 +39,7 @@ try {
     ? (args.includes('--no-source') ? withoutSource(facts) : facts)
     : dependencyDiagram(facts, {
       depth: number('--depth', 1), max: number('--max', 20), maxEdges: number('--max-edges', 30),
-      includeGenerated: args.includes('--include-generated'),
+      includeGenerated: args.includes('--include-generated'), includeTests: args.includes('--include-tests'),
       output: (value('--out') || 'deps.architecture.json').replace(/\\/g, '/').split('/').pop().replace(/\.json$/i, '') + '.html',
     });
   const json = `${JSON.stringify(output, null, 2)}\n`;

@@ -10,9 +10,12 @@ const moduleOf = (file, depth) => {
 const idOf = mod => mod === ROOT ? 'root' : `m-${mod.replace(/[^a-zA-Z0-9_-]/g, '-')}`;
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-export function dependencyDiagram(facts, { depth = 1, max = 20, maxEdges = 30, output = 'deps.architecture.html', includeGenerated = false } = {}) {
+export function dependencyDiagram(facts, { depth = 1, max = 20, maxEdges = 30, output = 'deps.architecture.html', includeGenerated = false, includeTests = false } = {}) {
   const role = new Map(facts.files.map(f => [f.path, f.role]));
-  const kept = file => role.has(file) && (includeGenerated || role.get(file) !== 'generated');
+  // tests depend on everything: left in, they turn the diagram into one hub
+  const kept = file => role.has(file)
+    && (includeGenerated || role.get(file) !== 'generated')
+    && (includeTests || role.get(file) !== 'test');
   const sizes = new Map();
   for (const f of facts.files) if (kept(f.path)) { const m = moduleOf(f.path, depth); sizes.set(m, (sizes.get(m) ?? 0) + 1); }
 
@@ -48,8 +51,8 @@ export function dependencyDiagram(facts, { depth = 1, max = 20, maxEdges = 30, o
     },
     layout: { mode: 'auto' },
     components: modules.map(m => ({
-      id: idOf(m), type: 'backend', label: m === ROOT ? ROOT : m.split('/').pop(), sublabel: plural(sizes.get(m), 'file'),
-      ...(m !== ROOT && m.includes('/') ? { explanation: m } : {}),
+      // full path: at depth 2+, a bare last segment ("unit", "src") is ambiguous
+      id: idOf(m), type: 'backend', label: m, sublabel: plural(sizes.get(m), 'file'),
     })),
     connections: edges.map(([key, n]) => {
       const [from, to] = key.split('\0');

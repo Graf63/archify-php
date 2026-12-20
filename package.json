@@ -1,0 +1,14 @@
+{
+  "name": "archify-php",
+  "version": "0.1.0",
+  "description": "PHP dependency facts and folder diagrams for Archify, tokenized by the installed PHP CLI.",
+  "type": "module",
+  "bin": { "archify-php": "bin/cli.mjs" },
+  "files": ["bin", "src", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" },
+  "keywords": ["archify", "php", "code-analysis", "dependencies", "architecture"],
+  "author": "Graf63 (https://github.com/Graf63)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Graf63/archify-php" }
+}
